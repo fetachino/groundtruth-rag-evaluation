@@ -41,7 +41,11 @@ java -jar target/groundtruth.jar run -c bm25-default --param b=0.0 --param k1=0.
 Each run writes `runs/<timestamp>-<runId>.json` containing:
 
 - metadata: run id, timestamp, duration, dataset + corpus SHA-256 hashes,
-  full adapter configuration, environment (Java version, OS, host);
+  full adapter configuration, environment (Java version, OS, hostname,
+  OS user). Note: run files record your machine name and OS user; normalize
+  those two fields before publishing to a public repository. The committed
+  runs here are normalized to `workspace` — this does not affect rerun
+  verification, which compares content hashes and ranked output only;
 - aggregate metrics at k = 1, 3, 5, 10, with per-difficulty breakdowns,
   reviewed/unreviewed splits, and the unanswerable rejection rate;
 - **raw per-case ranked output** with scores, so every metric can be recomputed
