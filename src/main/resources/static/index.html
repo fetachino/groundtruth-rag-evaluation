@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groundtruth — retrieval & RAG evaluation</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">GT</span>
+    <div>
+      <h1>Groundtruth</h1>
+      <p>Retrieval &amp; RAG evaluation</p>
+    </div>
+  </div>
+  <nav>
+    <button data-view="dataset" class="active">Dataset</button>
+    <button data-view="runs">Runs</button>
+    <button data-view="compare">Compare</button>
+    <button data-view="baseline">Baseline</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= dataset view ================= -->
+  <section id="view-dataset" class="view active">
+    <div id="dataset-meta" class="cards"></div>
+    <div class="toolbar">
+      <input id="case-search" type="search" placeholder="Search queries…">
+      <select id="case-difficulty">
+        <option value="">All difficulties</option>
+        <option>EASY</option><option>HARD</option><option>MULTI_RELEVANT</option>
+        <option>ORDERING_SENSITIVE</option><option>AMBIGUOUS</option><option>UNANSWERABLE</option>
+      </select>
+      <select id="case-status">
+        <option value="">All label statuses</option>
+        <option>REVIEWED</option><option>GENERATED_UNREVIEWED</option>
+      </select>
+    </div>
+    <table class="data" id="cases-table">
+      <thead><tr><th>ID</th><th>Query</th><th>Difficulty</th><th>Relevant docs</th><th>Label</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ================= runs view ================= -->
+  <section id="view-runs" class="view">
+    <h2>Evaluation runs</h2>
+    <table class="data" id="runs-table">
+      <thead><tr><th>Run</th><th>Created</th><th>Adapter</th><th>Duration</th><th>Consistency</th><th>Recall@10</th><th>NDCG@10</th><th>MRR</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="run-detail" class="hidden"></div>
+  </section>
+
+  <!-- ================= compare view ================= -->
+  <section id="view-compare" class="view">
+    <h2>Compare runs</h2>
+    <div class="toolbar">
+      <label>Run A (older) <select id="cmp-a"></select></label>
+      <label>Run B (newer) <select id="cmp-b"></select></label>
+      <button id="cmp-go" class="primary">Compare</button>
+    </div>
+    <div id="compare-result"></div>
+  </section>
+
+  <!-- ================= baseline view ================= -->
+  <section id="view-baseline" class="view">
+    <h2>Regression gate</h2>
+    <div id="baseline-info"></div>
+    <h3>Overrides</h3>
+    <div id="overrides-info"></div>
+    <p class="hint">The CI gate fails when Recall@10 drops more than 1 percentage point against the pinned
+      baseline. An override must carry a written explanation and an approver, and is stored in
+      <code>runs/overrides/</code>.</p>
+  </section>
+
+  <!-- ================= detail drawer ================= -->
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-body">
+      <button id="drawer-close" class="ghost">Close ×</button>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
