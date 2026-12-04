@@ -44,6 +44,13 @@ Stated plainly, because an evaluation tool that overclaims is worse than none.
 - The evaluation is in-process and single-threaded; timing measurements reflect
   this environment, not production retrieval latency.
 
+## UI verification
+
+- CI checks the packaged UI shell and its API wiring as a contract test. Full
+  interaction (filters, run drill-down, comparison, failure inspection) was
+  verified in a real browser during development and is evidenced by the
+  screenshots and demo video; there is no automated cross-browser suite.
+
 ## Answer-level evaluation
 
 - Not implemented. The documented rubric is: when enabled, answers will be
