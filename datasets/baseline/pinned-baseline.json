@@ -1,0 +1,7 @@
+{
+  "datasetId" : "starter-retrieval-v1",
+  "runId" : "de9b26bb",
+  "pinnedAt" : "2026-12-04T01:08:23.666942200Z",
+  "pinnedBy" : "groundtruth-maintainers",
+  "reason" : "Starter baseline: plain BM25 over the reviewed starter dataset; first fully validated run"
+}

@@ -1,0 +1,1963 @@
+{
+  "formatVersion": "1.0",
+  "datasetId": "starter-retrieval-v1",
+  "name": "Starter retrieval evaluation dataset",
+  "description": "Reviewed starter dataset of query/evidence pairs over a synthetic infrastructure-engineering corpus. Includes easy and paraphrase (hard) queries, multi-relevant cases, ambiguous overlapping evidence, ordering-sensitive cases with graded judgments, and unanswerable queries. Generated candidate cases are included separately and flagged unreviewed.",
+  "corpusRef": "datasets/corpus/docs.jsonl",
+  "review": {
+    "reviewedBy": "dataset author (manual review pass)",
+    "reviewedAt": "2026-12-04",
+    "reviewNotes": "Every REVIEWED case's relevantDocIds, gradedJudgments, and expectedEvidence phrases were checked against the actual text of the referenced corpus documents during authoring. GENERATED_UNREVIEWED cases were derived mechanically from titles and are NOT verified.",
+    "reviewedCaseCount": 91,
+    "unreviewedCaseCount": 10
+  },
+  "cases": [
+    {
+      "id": "q001",
+      "query": "What Cache-Control directives control HTTP caching?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "max-age"
+      ],
+      "expectedCitations": [
+        "cach-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Directly names the header family covered by the doc."
+    },
+    {
+      "id": "q002",
+      "query": "How does Redis evict keys when maxmemory is reached?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "allkeys-lru"
+      ],
+      "expectedCitations": [
+        "cach-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Redis eviction policy vocabulary matches title and text."
+    },
+    {
+      "id": "q003",
+      "query": "How do I configure connection pooling for my database?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "pool too small"
+      ],
+      "expectedCitations": [
+        "db-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q004",
+      "query": "How can I reduce consumer lag in my streaming pipeline?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "partition count"
+      ],
+      "expectedCitations": [
+        "mq-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q005",
+      "query": "What does the visibility timeout do in SQS?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "reappears after the visibility timeout"
+      ],
+      "expectedCitations": [
+        "mq-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q006",
+      "query": "How do I safely rotate an API key without downtime?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "second key"
+      ],
+      "expectedCitations": [
+        "net-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q007",
+      "query": "What are the benefits of HTTP/2 multiplexing?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "head of line"
+      ],
+      "expectedCitations": [
+        "net-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q008",
+      "query": "How does write-ahead logging protect against crashes?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-006"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "replays the log"
+      ],
+      "expectedCitations": [
+        "db-006"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q009",
+      "query": "What is a dead letter queue used for?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "repeatedly fail processing"
+      ],
+      "expectedCitations": [
+        "mq-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q010",
+      "query": "How does the transactional outbox pattern work?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "one local transaction"
+      ],
+      "expectedCitations": [
+        "mq-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q011",
+      "query": "What is a covering index and when does it help?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "index only scan"
+      ],
+      "expectedCitations": [
+        "db-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q012",
+      "query": "How does the TLS 1.3 handshake reduce round trips?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-001"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "one round trip"
+      ],
+      "expectedCitations": [
+        "net-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q013",
+      "query": "How do I prevent alert fatigue for my on-call team?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "obs-009"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "paging only on symptoms"
+      ],
+      "expectedCitations": [
+        "obs-009"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q014",
+      "query": "What is a blue-green deployment?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cd-001"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "two production environments"
+      ],
+      "expectedCitations": [
+        "cd-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q015",
+      "query": "How does stale-while-revalidate work?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "refreshing it in the background"
+      ],
+      "expectedCitations": [
+        "cach-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q016",
+      "query": "What causes a cardinality explosion in metrics?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "obs-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "time series"
+      ],
+      "expectedCitations": [
+        "obs-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q017",
+      "query": "How does log compaction differ from time-based retention in Kafka?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-019"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "newest record per key"
+      ],
+      "expectedCitations": [
+        "mq-019"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q018",
+      "query": "What does SameSite do for session cookies?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "SameSite"
+      ],
+      "expectedCitations": [
+        "net-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q019",
+      "query": "How does the slow query log help me tune a database?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-017"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "normalized statement shape"
+      ],
+      "expectedCitations": [
+        "db-017"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q020",
+      "query": "What is a canary release?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cd-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "small traffic slice"
+      ],
+      "expectedCitations": [
+        "cd-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q021",
+      "query": "Why do my workers all hit the database at once when a popular entry expires?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "cach-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "request coalescing"
+      ],
+      "expectedCitations": [
+        "cach-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Paraphrase: 'stampede' never appears; description-based."
+    },
+    {
+      "id": "q022",
+      "query": "My API latency jumped after we added labels with user IDs to our metrics. What is wrong?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "obs-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "series per user"
+      ],
+      "expectedCitations": [
+        "obs-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Describes symptom, not the term."
+    },
+    {
+      "id": "q023",
+      "query": "Users sometimes see someone else's data after we added read replicas. Why?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "db-009"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "seconds behind"
+      ],
+      "expectedCitations": [
+        "db-009"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q024",
+      "query": "Our nightly batch job starts the same expensive report from every instance at midnight. How do we stop that?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "cach-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "jitter in schedules"
+      ],
+      "expectedCitations": [
+        "cach-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q025",
+      "query": "How can a hostile webpage make other users execute a request as themselves through our cache?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "cach-017"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "unkeyed inputs"
+      ],
+      "expectedCitations": [
+        "cach-017"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q026",
+      "query": "We keep reprocessing the same Kafka records after timeouts. What property should our consumers have?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "mq-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "deduplication table"
+      ],
+      "expectedCitations": [
+        "mq-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q027",
+      "query": "How do I stop a single broken record from blocking my queue forever?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "mq-015"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "delivery attempts"
+      ],
+      "expectedCitations": [
+        "mq-015"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q028",
+      "query": "Our microservice calls keep hanging when a dependency is slow to start. How do we fail fast instead?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "failure rate crosses a threshold"
+      ],
+      "expectedCitations": [
+        "net-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q029",
+      "query": "How do I keep browser scripts from stealing our users' login cookie?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "HttpOnly"
+      ],
+      "expectedCitations": [
+        "net-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q030",
+      "query": "The API slows down at exactly the top of every hour. Could our rate limiter be the cause?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-008"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "bursts at window edges"
+      ],
+      "expectedCitations": [
+        "net-008"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q031",
+      "query": "After a deploy, disk usage on the database grows until we restart. What is filling it?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "db-016"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "dead tuples"
+      ],
+      "expectedCitations": [
+        "db-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q032",
+      "query": "How do I let partners integrate with our API without giving them full account access?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-007"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "narrowest scope set"
+      ],
+      "expectedCitations": [
+        "net-007"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q033",
+      "query": "Requests fail in waves every time the primary database blips. What client-side pattern helps?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-017"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "jitter spreads retries"
+      ],
+      "expectedCitations": [
+        "net-017"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q034",
+      "query": "Our service mesh adoption made requests slower. What is the expected overhead of the sidecar model?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "net-019"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "proxy latency"
+      ],
+      "expectedCitations": [
+        "net-019"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q035",
+      "query": "How can I tell whether my monitoring bill is being spent on signals anyone reads?",
+      "difficulty": "HARD",
+      "relevantDocIds": [
+        "obs-020"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "full fidelity"
+      ],
+      "expectedCitations": [
+        "obs-020"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q036",
+      "query": "How should I cache data that changes every few seconds in a stock ticker?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cach-003",
+        "cach-016"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cach-003",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "cach-016",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "short TTL"
+      ],
+      "expectedCitations": [
+        "cach-003",
+        "cach-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "TTL doc is the direct answer; multi-tier doc is context only."
+    },
+    {
+      "id": "q037",
+      "query": "How do I protect internal service traffic in a zero-trust way?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "net-020",
+        "net-005"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "net-020",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "net-005",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "every request authenticates the caller"
+      ],
+      "expectedCitations": [
+        "net-020",
+        "net-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Zero trust is the concept; mTLS is one mechanism."
+    },
+    {
+      "id": "q038",
+      "query": "How do I keep my monitoring costs under control?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "obs-020",
+        "obs-013"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "obs-020",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "obs-013",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "Budget observability like compute"
+      ],
+      "expectedCitations": [
+        "obs-020",
+        "obs-013"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q039",
+      "query": "What is the safest way to roll out a rewrite of our checkout service?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cd-018",
+        "cd-001"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cd-018",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "cd-001",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "release deliberately"
+      ],
+      "expectedCitations": [
+        "cd-018",
+        "cd-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q040",
+      "query": "How do I make my cache consistent across a cluster of nodes?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cach-012",
+        "cach-006"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cach-012",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "cach-006",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "invalidating one copy does not remove the others"
+      ],
+      "expectedCitations": [
+        "cach-012",
+        "cach-006"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q041",
+      "query": "Which Kafka retention mode should back a materialized state store?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "mq-010",
+        "mq-019"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "mq-010",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "mq-019",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "changelog"
+      ],
+      "expectedCitations": [
+        "mq-010",
+        "mq-019"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q042",
+      "query": "How do I define service level objectives my users actually feel?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "obs-017",
+        "obs-008"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "obs-017",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "obs-008",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "served request latency measured at the edge"
+      ],
+      "expectedCitations": [
+        "obs-017",
+        "obs-008"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q043",
+      "query": "How should I load test with production traffic safely?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cd-017",
+        "obs-016"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cd-017",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "obs-016",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "discards responses"
+      ],
+      "expectedCitations": [
+        "cd-017",
+        "obs-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q044",
+      "query": "What is the best way to prevent duplicate side effects from redelivered messages?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "mq-005",
+        "mq-003"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "mq-005",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "mq-003",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "same result no matter how many times"
+      ],
+      "expectedCitations": [
+        "mq-005",
+        "mq-003"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q045",
+      "query": "How do I debug why one user's request is slow across many services?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "obs-004",
+        "obs-014"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "obs-004",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "obs-014",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "spans with ids and parent links"
+      ],
+      "expectedCitations": [
+        "obs-004",
+        "obs-014"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q046",
+      "query": "How should I structure my test suite so it stays fast?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cd-007",
+        "cd-015"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cd-007",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "cd-015",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "many fast unit tests"
+      ],
+      "expectedCitations": [
+        "cd-007",
+        "cd-015"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q047",
+      "query": "How do I make sure dev and production behave the same?",
+      "difficulty": "ORDERING_SENSITIVE",
+      "relevantDocIds": [
+        "cd-013",
+        "cd-012"
+      ],
+      "gradedJudgments": [
+        {
+          "docId": "cd-013",
+          "grade": 3,
+          "provenance": "HUMAN_REVIEW"
+        },
+        {
+          "docId": "cd-012",
+          "grade": 1,
+          "provenance": "HUMAN_REVIEW"
+        }
+      ],
+      "expectedEvidence": [
+        "same images with different configuration"
+      ],
+      "expectedCitations": [
+        "cd-013",
+        "cd-012"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q048",
+      "query": "How do I cache responses safely?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "cach-005",
+        "cach-017",
+        "cach-013"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "Cache-Control"
+      ],
+      "expectedCitations": [
+        "cach-005",
+        "cach-017",
+        "cach-013"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Three docs partially cover 'caching safely': headers, poisoning, keys."
+    },
+    {
+      "id": "q049",
+      "query": "How should I handle messages that fail processing?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "mq-004",
+        "mq-015",
+        "mq-012"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "dead letter"
+      ],
+      "expectedCitations": [
+        "mq-004",
+        "mq-015",
+        "mq-012"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "DLQ design, poison handling, and replay overlap; no single right doc."
+    },
+    {
+      "id": "q050",
+      "query": "What should I know about database indexes?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "db-001",
+        "db-002",
+        "db-007"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "logarithmic page reads"
+      ],
+      "expectedCitations": [
+        "db-001",
+        "db-002",
+        "db-007"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Broad query; three index-related docs are all partially relevant."
+    },
+    {
+      "id": "q051",
+      "query": "How do I keep my container images secure and small?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "cd-009",
+        "cd-014"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "Multi stage builds"
+      ],
+      "expectedCitations": [
+        "cd-009",
+        "cd-014"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q052",
+      "query": "How can I make my retries not make an outage worse?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "net-017",
+        "net-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "jitter spreads retries"
+      ],
+      "expectedCitations": [
+        "net-017",
+        "net-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Backoff and breakers both answer 'fail-safe calling'; overlapping ground."
+    },
+    {
+      "id": "q053",
+      "query": "What options exist for delivering messages later?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "mq-017",
+        "mq-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "delay topic"
+      ],
+      "expectedCitations": [
+        "mq-017",
+        "mq-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q054",
+      "query": "How do I watch one request across my whole system?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "obs-004",
+        "obs-011",
+        "obs-014"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "trace identifiers"
+      ],
+      "expectedCitations": [
+        "obs-004",
+        "obs-011",
+        "obs-014"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Three docs cover propagation aspects of one problem."
+    },
+    {
+      "id": "q055",
+      "query": "What should I consider before sharding or partitioning my database?",
+      "difficulty": "AMBIGUOUS",
+      "relevantDocIds": [
+        "db-018",
+        "db-008"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "partition key"
+      ],
+      "expectedCitations": [
+        "db-018",
+        "db-008"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Sharding and partitioning are close cousins; both partially answer."
+    },
+    {
+      "id": "q056",
+      "query": "Which tools and patterns let me ship a feature gradually and turn it off quickly?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "cd-003",
+        "cd-002",
+        "cd-017"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "runtime",
+        "small traffic slice"
+      ],
+      "expectedCitations": [
+        "cd-003",
+        "cd-002",
+        "cd-017"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Three distinct rollout mechanisms are relevant."
+    },
+    {
+      "id": "q057",
+      "query": "What are the ways caching can make my system faster?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "cach-016",
+        "cach-008",
+        "cach-015"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "Redis"
+      ],
+      "expectedCitations": [
+        "cach-016",
+        "cach-008",
+        "cach-015"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q058",
+      "query": "How do I deal with duplicates and ordering guarantees in message processing?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "mq-008",
+        "mq-003",
+        "mq-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "per partition"
+      ],
+      "expectedCitations": [
+        "mq-008",
+        "mq-003",
+        "mq-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q059",
+      "query": "What should I monitor to know my service is healthy?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "obs-003",
+        "obs-008",
+        "obs-016"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "rate, errors, and duration"
+      ],
+      "expectedCitations": [
+        "obs-003",
+        "obs-008",
+        "obs-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q060",
+      "query": "How do I keep credentials out of my code and logs?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "cd-014",
+        "obs-001"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "masked in logs"
+      ],
+      "expectedCitations": [
+        "cd-014",
+        "obs-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q061",
+      "query": "What is involved in running a large Kafka deployment?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "mq-001",
+        "mq-010",
+        "mq-020"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "append only log"
+      ],
+      "expectedCitations": [
+        "mq-001",
+        "mq-010",
+        "mq-020"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q062",
+      "query": "How can PostgreSQL tables bloat and how do I fix it?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "db-016",
+        "db-001"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "autovacuum"
+      ],
+      "expectedCitations": [
+        "db-016",
+        "db-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q063",
+      "query": "What is involved in securing a browser-facing API?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "net-009",
+        "net-012",
+        "net-008"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "preflight"
+      ],
+      "expectedCitations": [
+        "net-009",
+        "net-012",
+        "net-008"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q064",
+      "query": "How do I make deployments reversible and safe?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "cd-004",
+        "cd-001",
+        "cd-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "forward-only"
+      ],
+      "expectedCitations": [
+        "cd-004",
+        "cd-001",
+        "cd-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q065",
+      "query": "What should I log and trace to debug production issues?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "obs-001",
+        "obs-014",
+        "obs-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "trace context"
+      ],
+      "expectedCitations": [
+        "obs-001",
+        "obs-014",
+        "obs-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q066",
+      "query": "How do I protect against a cache being abused as an attack vector?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "cach-017",
+        "cach-013"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "cache key"
+      ],
+      "expectedCitations": [
+        "cach-017",
+        "cach-013"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q067",
+      "query": "What techniques improve the throughput of my consumers?",
+      "difficulty": "MULTI_RELEVANT",
+      "relevantDocIds": [
+        "mq-014",
+        "mq-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "commit overhead"
+      ],
+      "expectedCitations": [
+        "mq-014",
+        "mq-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q068",
+      "query": "How do I schedule Kubernetes pods across zones?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Orchestration scheduling is not covered by the corpus."
+    },
+    {
+      "id": "q069",
+      "query": "What is the best way to fine-tune a large language model?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Model training is not covered."
+    },
+    {
+      "id": "q070",
+      "query": "How does WebAssembly sandboxing work?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q071",
+      "query": "How do I compress images for faster page loads?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Image optimization is not covered."
+    },
+    {
+      "id": "q072",
+      "query": "What is the Rust borrow checker doing?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q073",
+      "query": "How do I set up GraphQL federation across teams?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q074",
+      "query": "How does quantum key distribution work?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q075",
+      "query": "What is the best database for a vector search workload?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": "Vector databases are not covered."
+    },
+    {
+      "id": "q076",
+      "query": "How do I configure Bluetooth pairing for IoT devices?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q077",
+      "query": "How does the JVM garbage collector choose generations?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q078",
+      "query": "How do I write map-reduce jobs for log analysis?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q079",
+      "query": "What video encoding bitrate should I use for streaming?",
+      "difficulty": "UNANSWERABLE",
+      "relevantDocIds": [],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q080",
+      "query": "How does a fanout exchange route messages in RabbitMQ?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-006"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "copies each message"
+      ],
+      "expectedCitations": [
+        "mq-006"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q081",
+      "query": "What is the difference between optimistic and pessimistic locking?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "version and updates fail"
+      ],
+      "expectedCitations": [
+        "db-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q082",
+      "query": "How does a circuit breaker protect my service?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "fast local errors"
+      ],
+      "expectedCitations": [
+        "net-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q083",
+      "query": "What is a synthetic monitoring check?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "obs-016"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "scripted journeys"
+      ],
+      "expectedCitations": [
+        "obs-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q084",
+      "query": "How do I keep my git tags consistent with released versions?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cd-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "commits between tags"
+      ],
+      "expectedCitations": [
+        "cd-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q085",
+      "query": "How does tail-based sampling decide which traces to keep?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "obs-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "after completion"
+      ],
+      "expectedCitations": [
+        "obs-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q086",
+      "query": "What does the Vary header control in caching?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "request headers"
+      ],
+      "expectedCitations": [
+        "cach-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q087",
+      "query": "How does MirrorMaker replicate between Kafka clusters?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-020"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "preserves partitioning"
+      ],
+      "expectedCitations": [
+        "mq-020"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q088",
+      "query": "What is a smoke test in a deployment pipeline?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cd-016"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "routing and configuration errors"
+      ],
+      "expectedCitations": [
+        "cd-016"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q089",
+      "query": "How does consistent hashing help load balancers?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "net-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "same backend across topology changes"
+      ],
+      "expectedCitations": [
+        "net-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q090",
+      "query": "What does the outbox pattern solve?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "mq-018"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "dual writes"
+      ],
+      "expectedCitations": [
+        "mq-018"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "q091",
+      "query": "How does autocomplete-style relevance tuning relate to my database's full-text search?",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "db-011"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [
+        "ranking and dictionaries"
+      ],
+      "expectedCitations": [
+        "db-011"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "REVIEWED",
+      "notes": ""
+    },
+    {
+      "id": "g092",
+      "query": "cdn edge caching basics",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-001"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-001"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g093",
+      "query": "cache stampede and how",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-002"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-002"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g094",
+      "query": "choosing ttl values for",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-003"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-003"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g095",
+      "query": "redis maxmemory policies and",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-004"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-004"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g096",
+      "query": "http cache headers explained",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-005"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-005"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g097",
+      "query": "cache invalidation strategies",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-006"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-006"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g098",
+      "query": "writethrough versus writebehind caching",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-007"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-007"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g099",
+      "query": "cache warming for cold",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-008"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-008"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g100",
+      "query": "how lru eviction works",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-009"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-009"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    },
+    {
+      "id": "g101",
+      "query": "negative caching of not",
+      "difficulty": "EASY",
+      "relevantDocIds": [
+        "cach-010"
+      ],
+      "gradedJudgments": null,
+      "expectedEvidence": [],
+      "expectedCitations": [
+        "cach-010"
+      ],
+      "referenceAnswer": null,
+      "labelStatus": "GENERATED_UNREVIEWED",
+      "notes": "Auto-derived from title keywords; relevance assumed, not verified by a human."
+    }
+  ]
+}
