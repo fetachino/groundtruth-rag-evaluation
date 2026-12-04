@@ -13,6 +13,17 @@ UI for inspecting datasets, runs, and individual failures.
 
 ![Groundtruth dataset inspection](docs/screenshots/homepage.png)
 
+## Demo
+
+An 89-second narrated walkthrough of the full loop — inspecting the dataset,
+running all three configurations, comparing runs against the baseline, opening
+a failed retrieval case, and watching the regression gate fail a degraded
+configuration: [docs/demo-groundtruth.mp4](docs/demo-groundtruth.mp4). The
+scenes are captured from the real application; the narration script and video
+builder live in [scripts/make-demo-video.py](scripts/make-demo-video.py). For
+the metric-by-metric version of the same material, read
+[docs/interpreting-results.md](docs/interpreting-results.md).
+
 ## Why
 
 "Vibes-based" RAG tuning fails quietly: you change a prompt or a chunking
@@ -24,6 +35,7 @@ about what retrieval metrics do and do not prove (see
 
 ## Contents
 
+- [Demo](#demo)
 - [Quick start](#quick-start)
 - [The starter dataset](#the-starter-dataset)
 - [Running experiments](#running-experiments)
