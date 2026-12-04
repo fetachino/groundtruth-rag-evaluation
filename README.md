@@ -15,14 +15,22 @@ UI for inspecting datasets, runs, and individual failures.
 
 ## Demo
 
-An 89-second narrated walkthrough of the full loop — inspecting the dataset,
-running all three configurations, comparing runs against the baseline, opening
-a failed retrieval case, and watching the regression gate fail a degraded
-configuration: [docs/demo-groundtruth.mp4](docs/demo-groundtruth.mp4). The
-scenes are captured from the real application; the narration script and video
-builder live in [scripts/make-demo-video.py](scripts/make-demo-video.py). For
-the metric-by-metric version of the same material, read
-[docs/interpreting-results.md](docs/interpreting-results.md).
+**Workflow demo (89 s)** — the full loop: inspecting the dataset, running all
+three configurations, comparing runs against the baseline, opening a failed
+retrieval case, and watching the regression gate fail a degraded configuration:
+[docs/demo-groundtruth.mp4](docs/demo-groundtruth.mp4). The scenes are captured
+from the real application; the builder is
+[scripts/make-demo-video.py](scripts/make-demo-video.py).
+
+**Metrics walkthrough (3 min 47 s)** — a longer companion that explains each
+number: what it measures, what it does not, and where the baseline actually
+fails: [docs/metrics-walkthrough.mp4](docs/metrics-walkthrough.mp4). Every value
+shown is read directly from the committed run files, so the video cannot drift
+from the measured results. Builder:
+[scripts/make-metrics-walkthrough.py](scripts/make-metrics-walkthrough.py).
+
+Written form of the same material: [docs/interpreting-results.md](docs/interpreting-results.md)
+and [docs/metrics.md](docs/metrics.md).
 
 ## Why
 
@@ -36,6 +44,7 @@ about what retrieval metrics do and do not prove (see
 ## Contents
 
 - [Demo](#demo)
+- [Metrics walkthrough](#demo)
 - [Quick start](#quick-start)
 - [The starter dataset](#the-starter-dataset)
 - [Running experiments](#running-experiments)

@@ -54,7 +54,7 @@ SCREENS = {
     "compare": ["compare-regression.png"],
     "failure": ["failed-case.png"],
     "gate": ["gate-output.txt"],
-    "outro": ["homepage.png"],
+    "outro": ["regression-gate.png", "homepage.png"],
 }
 
 # cursor waypoints per scene: list of (t_rel, x, y, click) in 1280x800 space
@@ -191,6 +191,10 @@ def scene_frame(scene, t, scene_dur, assets, tmp):
     else:
         idx = min(int(t / max(scene_dur, 0.001) * len(screens)), len(screens) - 1)
         img = screens[idx]
+        # The closing scene dissolves from the baseline/override panel into the app.
+        if scene == "outro" and len(screens) > 1 and t > scene_dur - 3.0:
+            f = ease((t - (scene_dur - 3.0)) / 3.0)
+            img = Image.blend(screens[0], screens[1], f)
     x, y = cursor_at(scene, t, scene_dur)
     draw_ripple(img, x, y, clicked_at(scene, t))
     draw_cursor(img, x, y)
