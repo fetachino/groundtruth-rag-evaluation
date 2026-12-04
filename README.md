@@ -211,8 +211,13 @@ stored runs, so every number is recomputable from committed artifacts.
 
 ```bash
 docker compose up          # serves the UI on :8080 with the repo mounted at /data
-docker compose run groundtruth java -jar /app/groundtruth.jar run -c all
+docker compose run --rm groundtruth run -c all
 ```
+
+The image sets `GROUNDTRUTH_ROOT=/data` and runs with the repository mounted
+there. Both the CLI and the server resolve the workspace from that variable
+(or from `--root` / `-Dgroundtruth.root=…`), so the container reads and writes
+the same `datasets/` and `runs/` directories as the host.
 
 ## Development
 

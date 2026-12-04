@@ -73,7 +73,7 @@ public final class GroundtruthCli {
         protected boolean quiet;
 
         protected CliContext context() throws IOException {
-            CliContext ctx = CliContext.atRoot(root == null ? Path.of("") : root);
+            CliContext ctx = CliContext.atRoot(WorkspaceRoot.resolve(root));
             CliContext.requireFiles(ctx);
             return ctx;
         }
@@ -92,7 +92,7 @@ public final class GroundtruthCli {
         @Override
         public Integer call() {
             try {
-                CliContext ctx = CliContext.atRoot(root == null ? Path.of("") : root);
+                CliContext ctx = CliContext.atRoot(WorkspaceRoot.resolve(root));
                 Path ds = datasetFile != null ? datasetFile : ctx.datasetFile;
                 Path cp = corpusFile != null ? corpusFile : ctx.corpusFile;
                 EvalDataset dataset = DatasetIo.loadDataset(ds);

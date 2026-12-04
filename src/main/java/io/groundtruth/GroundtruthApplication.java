@@ -4,6 +4,7 @@ import java.nio.file.Path;
 
 import io.groundtruth.cli.CliContext;
 import io.groundtruth.cli.GroundtruthCli;
+import io.groundtruth.cli.WorkspaceRoot;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -27,7 +28,11 @@ public class GroundtruthApplication {
 
     @Bean
     public CliContext cliContext(org.springframework.core.env.Environment env) {
-        String root = env.getProperty("groundtruth.root", ".");
-        return CliContext.atRoot(Path.of(root));
+        // The environment variable wins for containers; the property covers local runs.
+        String root = env.getProperty("groundtruth.root");
+        if (root == null || root.isBlank()) {
+            root = env.getProperty("GROUNDTRUTH_ROOT");
+        }
+        return CliContext.atRoot(WorkspaceRoot.resolve(root == null || root.isBlank() ? null : Path.of(root)));
     }
 }
