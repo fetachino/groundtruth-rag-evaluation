@@ -1,0 +1,7 @@
+{
+  "runId" : "cefa4ab3",
+  "baselineRunId" : "de9b26bb",
+  "reason" : "Demonstration run: minScore=4.5 intentionally degrades recall to validate the gate; accepted for CI-test purposes",
+  "approvedBy" : "fetachino",
+  "createdAt" : "2026-12-04T01:09:19.028724700Z"
+}
