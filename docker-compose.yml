@@ -1,0 +1,14 @@
+services:
+  groundtruth:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount the repository so runs written by the container persist on the host.
+      - ./:/data
+    environment:
+      GROUNDTRUTH_ROOT: /data
+      JAVA_OPTS: ""
+    # Override the command for CLI usage, e.g.:
+    #   docker compose run groundtruth java -jar /app/groundtruth.jar run -c all
+    command: ["java", "-jar", "/app/groundtruth.jar", "--server.port=8080"]
