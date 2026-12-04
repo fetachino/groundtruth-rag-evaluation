@@ -217,7 +217,9 @@ docker compose run groundtruth java -jar /app/groundtruth.jar run -c all
 ## Development
 
 ```bash
-mvn test                   # 61 tests: metric fixtures, validation, adapters, CLI workflow, API, UI shell
+mvn test                   # 63 tests: metrics, validation, adapters, CLI, API, UI shell
+                           # (2 headless-Chromium smoke tests are skipped unless -Dui.tests=true)
+mvn -Dui.tests=true -Dtest=UiBrowserTest test   # real-browser smoke test; needs Chrome
 python scripts/build-dataset.py            # regenerate dataset (self-checking)
 python scripts/build-dataset.py --check    # verify committed dataset == generator output
 ```
@@ -226,8 +228,10 @@ Tests verify metric math against hand-computed fixtures, reject malformed
 datasets (duplicate ids/judgments, out-of-range grades, unknown doc ids, provenance
 mismatches), prove adapter determinism and abstention, exercise the full CLI
 workflow including the gate failing and the override path, cover the REST API,
-and contract-test the packaged UI shell (all four views, assets, and the API
-routes the script calls). Repository integration tests skip with an explicit
-message if the dataset files are absent.
+contract-test the packaged UI shell (all four views, assets, and the API routes
+the script calls), and optionally drive a real headless Chromium through
+dataset filtering, case/run detail, comparison, and the pinned baseline.
+Repository integration tests skip with an explicit message if the dataset files
+are absent.
 
 License: [Apache-2.0](LICENSE).

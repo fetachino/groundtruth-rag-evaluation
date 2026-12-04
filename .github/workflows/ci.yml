@@ -37,6 +37,20 @@ jobs:
       - name: Validate dataset schema
         run: mvn -B -q package -DskipTests && java -jar target/groundtruth.jar validate
 
+  ui-browser:
+    name: Browser smoke test (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Run headless Chromium smoke test
+        run: mvn -B -Dui.tests=true -Dtest=UiBrowserTest test
+
   regression-gate:
     name: Retrieval regression gate (Recall@10)
     runs-on: ubuntu-latest

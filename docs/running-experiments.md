@@ -105,8 +105,10 @@ so the decision survives in repository history.
 ## CI
 
 `.github/workflows/ci.yml` runs tests, re-generates the dataset to prove the
-committed labels match the reviewed generator output, validates the schema, and
-executes the regression gate against the pinned baseline on every push and PR.
+committed labels match the reviewed generator output, validates the schema,
+executes the regression gate against the pinned baseline, and runs an opt-in
+headless Chromium smoke test of the inspection UI (`-Dui.tests=true`) on every
+push and PR.
 
 ## Server and UI
 

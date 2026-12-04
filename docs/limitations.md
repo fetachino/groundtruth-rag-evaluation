@@ -46,10 +46,12 @@ Stated plainly, because an evaluation tool that overclaims is worse than none.
 
 ## UI verification
 
-- CI checks the packaged UI shell and its API wiring as a contract test. Full
-  interaction (filters, run drill-down, comparison, failure inspection) was
-  verified in a real browser during development and is evidenced by the
-  screenshots and demo video; there is no automated cross-browser suite.
+- CI runs the packaged-shell contract test plus an opt-in headless Chromium
+  smoke test (`-Dui.tests=true`) that filters the dataset, opens a case, opens
+  a run, compares two runs, and reads the pinned baseline. The smoke test uses
+  the repository workspace and committed artifacts.
+- There is no Firefox/WebKit matrix and no visual-regression diffing; layout and
+  styling are still verified by the committed screenshots and demo video.
 
 ## Answer-level evaluation
 
